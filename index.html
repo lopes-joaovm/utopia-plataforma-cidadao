@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#166a5b">
+  <title>Utopia | Sua cidade, mais perto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <section id="login" class="screen login-screen">
+      <div class="login-card">
+        <div class="brand-mark">U</div>
+        <div class="brand-name">UTOPIA</div>
+        <p class="brand-tagline">Sua cidade, mais perto.</p>
+        <div class="welcome">
+          <span class="eyebrow">BEM-VINDO</span>
+          <h1>Como você deseja acessar?</h1>
+          <p>Escolha seu perfil para continuar.</p>
+        </div>
+        <button class="profile-option citizen-option" onclick="showScreen('citizen')">
+          <span class="option-icon">⌂</span>
+          <span><strong>Sou cidadão</strong><small>Registrar problemas e acompanhar solicitações</small></span>
+          <span class="chevron">›</span>
+        </button>
+        <button class="profile-option city-option" onclick="showScreen('city-login')">
+          <span class="option-icon">▦</span>
+          <span><strong>Sou da prefeitura</strong><small>Receber reclamações e acompanhar o atendimento</small></span>
+          <span class="chevron">›</span>
+        </button>
+        <p class="login-foot">Uma ponte entre você e a sua cidade.</p>
+      </div>
+    </section>
+
+    <section id="city-login" class="screen hidden">
+      <div class="auth-card">
+        <button class="back-link" onclick="showScreen('login')">← Voltar</button>
+        <div class="brand-mark small-mark">U</div>
+        <span class="eyebrow">ÁREA INSTITUCIONAL</span>
+        <h1>Acesso da prefeitura</h1>
+        <p class="muted">Informe o código de demonstração para acessar o painel municipal.</p>
+        <label for="city-code">Código de acesso</label>
+        <input id="city-code" type="password" placeholder="Digite o código" autocomplete="off">
+        <p class="hint">Código fictício para apresentação: <b>UTOPIA123</b></p>
+        <button class="primary-btn full" onclick="enterCityHall()">Entrar no painel <span>→</span></button>
+        <p id="code-error" class="error"></p>
+      </div>
+    </section>
+
+    <section id="citizen" class="screen hidden app-screen">
+      <header class="topbar">
+        <div class="brand-inline"><span class="mini-mark">U</span><span>UTOPIA</span></div>
+        <button class="profile-pill" onclick="showScreen('login')">Cidadão <span>⌄</span></button>
+      </header>
+      <main class="content">
+        <div class="greeting">
+          <span class="eyebrow">ESPAÇO DO CIDADÃO</span>
+          <h1>Sua cidade pode<br>ser melhor.</h1>
+          <p>Registre problemas da sua região e acompanhe as providências da prefeitura.</p>
+        </div>
+        <button class="primary-btn new-report" onclick="showScreen('new-report')"><span class="plus">＋</span> Nova ocorrência <span class="arrow">→</span></button>
+        <div class="section-heading"><div><span class="eyebrow">ACOMPANHAMENTO</span><h2>Minhas solicitações</h2></div><span id="citizen-count" class="count-badge">0</span></div>
+        <div id="citizen-reports" class="report-list"></div>
+        <div class="info-strip"><span>✦</span><p>Ao registrar uma ocorrência, ela será direcionada à prefeitura responsável pela sua cidade.</p></div>
+      </main>
+      <nav class="bottom-nav"><span class="active">⌂<small>Início</small></span><span onclick="showScreen('new-report')">＋<small>Registrar</small></span><span onclick="showScreen('login')">◎<small>Perfil</small></span></nav>
+    </section>
+
+    <section id="new-report" class="screen hidden app-screen">
+      <header class="topbar">
+        <button class="back-link" onclick="showScreen('citizen')">← Voltar</button>
+        <div class="brand-inline"><span class="mini-mark">U</span><span>UTOPIA</span></div>
+      </header>
+      <main class="content form-content">
+        <span class="eyebrow">NOVA SOLICITAÇÃO</span>
+        <h1>Conte o que está acontecendo.</h1>
+        <p class="muted">Descreva o problema para que a prefeitura possa avaliar.</p>
+        <form id="report-form">
+          <label for="title">Título da ocorrência</label>
+          <input id="title" required maxlength="70" placeholder="Ex.: Buraco na rua">
+          <label for="category">Categoria</label>
+          <select id="category" required><option value="">Selecione uma categoria</option><option>Iluminação pública</option><option>Buracos e vias</option><option>Limpeza urbana</option><option>Água e esgoto</option><option>Outro</option></select>
+          <label for="neighborhood">Bairro</label>
+          <input id="neighborhood" required placeholder="Informe seu bairro">
+          <label for="description">Descrição</label>
+          <textarea id="description" required rows="4" placeholder="Explique o problema e onde ele acontece..."></textarea>
+          <label for="photo">Anexar imagem (opcional)</label>
+          <input id="photo" type="file" accept="image/*">
+          <div class="form-actions"><button type="button" class="secondary-btn" onclick="showScreen('citizen')">Cancelar</button><button type="submit" class="primary-btn">Enviar ocorrência →</button></div>
+        </form>
+      </main>
+    </section>
+
+    <section id="tracking" class="screen hidden app-screen">
+      <header class="topbar"><button class="back-link" onclick="showScreen('citizen')">← Voltar</button><div class="brand-inline"><span class="mini-mark">U</span><span>UTOPIA</span></div></header>
+      <main class="content">
+        <span class="eyebrow">DETALHES DA SOLICITAÇÃO</span>
+        <h1 id="tracking-title">Solicitação</h1>
+        <div class="protocol-card"><small>PROTOCOLO</small><strong id="tracking-protocol">UTP-0000</strong><span id="tracking-status" class="status-chip">Recebida</span></div>
+        <div class="detail-card"><h3>Descrição</h3><p id="tracking-description"></p><div class="detail-meta"><span id="tracking-category"></span><span id="tracking-neighborhood"></span></div></div>
+        <div class="timeline"><h3>Andamento</h3><div class="timeline-step current"><i></i><div><b>Solicitação registrada</b><small>Ocorrência enviada pelo cidadão</small></div></div><div class="timeline-step"><i></i><div><b>Análise da prefeitura</b><small>Aguardando atualização</small></div></div><div class="timeline-step"><i></i><div><b>Conclusão</b><small>O cidadão será informado</small></div></div></div>
+      </main>
+    </section>
+
+    <section id="city-hall" class="screen hidden app-screen">
+      <header class="topbar">
+        <div class="brand-inline"><span class="mini-mark">U</span><span>UTOPIA <small class="slash">/ PREFEITURA</small></span></div>
+        <button class="profile-pill" onclick="showScreen('login')">Sair ↗</button>
+      </header>
+      <main class="content">
+        <span class="eyebrow">PAINEL INSTITUCIONAL</span>
+        <h1>Central de atendimento</h1>
+        <p class="muted">Acompanhe as solicitações recebidas pela prefeitura.</p>
+        <div class="stats-grid"><div class="stat-card"><strong id="total-count">0</strong><span>Total recebidas</span></div><div class="stat-card warm"><strong id="pending-count">0</strong><span>Em análise</span></div></div>
+        <div class="section-heading"><div><span class="eyebrow">GESTÃO MUNICIPAL</span><h2>Reclamações recebidas</h2></div></div>
+        <div id="city-reports" class="report-list"></div>
+        <p class="demo-note">Painel demonstrativo · Os dados ficam salvos somente neste navegador.</p>
+      </main>
+    </section>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
